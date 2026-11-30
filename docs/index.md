@@ -13,3 +13,4 @@ Our [ARC RO-Crate Profile Collection](./profiles/index.md) captures the essence 
   * Sebastian Beier     - https://orcid.org/0000-0002-2177-8781
   * Stuart Owen         - https://orcid.org/0000-0003-2130-0865
   * Timo Mühlhaus       - https://orcid.org/0000-0003-3925-6778
+  * Christoph Garth     - https://orcid.org/0000-0003-1669-8549
