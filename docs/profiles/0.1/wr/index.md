@@ -362,7 +362,7 @@ The crate below is an additional illustration, describing a Galaxy workflow and 
 ```json
 {
   "@context": [
-    "https://w3id.org/ro/crate/1.1/context",
+    "https://w3id.org/ro/crate/1.2/context",
     {
       "Sample": "https://bioschemas.org/Sample",
       "additionalProperty": "http://schema.org/additionalProperty",
@@ -621,36 +621,62 @@ The crate below is an additional illustration, describing a Galaxy workflow and 
         "@id": "#WorkflowInvocation_Out_Shuffle_0"
       }
     },
-    {   
+    {
       "@id": "https://w3id.org/ro/wfrun/process/0.5",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "Process Run Crate",
       "version": "0.5"
     },
-    {   
+    {
       "@id": "https://w3id.org/ro/wfrun/workflow/0.5",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "Workflow Run Crate",
       "version": "0.5"
     },
-    {   
+    {
       "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "Workflow RO-Crate",
       "version": "1.0"
     },
-    {   
+    {
       "@id": "https://w3id.org/arc/ro-crate/wr/0.1",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "ARC Workflow Run RO-Crate Profile",
       "version": "0.1"
     },
     {
       "@id": "./",
       "@type": "Dataset",
-      "conformsTo": {
-        "@id": "https://w3id.org/arc/ro-crate/wr/0.1"
-      },
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/arc/ro-crate/wr/0.1"
+        },
+        {
+          "@id": "https://w3id.org/arc/ro-crate/provenance-core/0.1"
+        },
+        {
+          "@id": "https://w3id.org/ro/wfrun/workflow/0.5"
+        },
+        {
+          "@id": "https://w3id.org/ro/wfrun/process/0.5"
+        },
+        {
+          "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"
+        }
+      ],
       "additionalType": "Investigation",
       "identifier": "ShuffleTest",
       "datePublished": "2025-06-24T11:48:36.3939304",
@@ -671,17 +697,21 @@ The crate below is an additional illustration, describing a Galaxy workflow and 
     {
       "@id": "ro-crate-metadata.json",
       "@type": "CreativeWork",
-      "conformsTo": [
-        {
-          "@id": "https://w3id.org/ro/crate/1.1"
-        },
-        { 
-          "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"
-        }
-      ],
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.2"
+      },
       "about": {
         "@id": "./"
       }
+    },
+    {
+      "@id": "https://w3id.org/arc/ro-crate/provenance-core/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Provenance Core Profile",
+      "version": "0.1"
     }
   ]
 }

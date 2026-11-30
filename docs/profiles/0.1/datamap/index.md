@@ -274,9 +274,14 @@ desc --itemListElement--> prop
           "@id": "#Descriptor_processed_data.csv#col=3"
         }
       ],
-      "conformsTo": {
-        "@id": "https://w3id.org/arc/ro-crate/datamap/0.1"
-      },
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/arc/ro-crate/datamap/0.1"
+        },
+        {
+          "@id": "https://w3id.org/arc/ro-crate/semantic-core/0.1"
+        }
+      ],
       "dateCreated": "2026-11-25T00:08:52.9504303",
       "license": {
         "@id": "LICENSE"
@@ -291,6 +296,15 @@ desc --itemListElement--> prop
       "about": {
         "@id": "./"
       }
+    },
+    {
+      "@id": "https://w3id.org/arc/ro-crate/semantic-core/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Semantic Core Profile",
+      "version": "0.1"
     }
   ]
 }

@@ -120,18 +120,21 @@ let dataset = LDDataset.create(
     datePublished = System.DateTime.Now
 )
 
-// Declare conformance to the profile on the root data entity, as RO-Crate 1.2 recommends,
-// and describe the profile as a contextual entity of type Profile.
+// Declare the profile and its inherited profiles on the root data entity.
+// Packing includes each linked profile as a contextual entity.
+let profiles =
+    [
+        "https://w3id.org/arc/ro-crate/datamap/0.1", "Datamap Crate Profile"
+        "https://w3id.org/arc/ro-crate/semantic-core/0.1", "Semantic Core Profile"
+    ]
+    |> List.map (fun (id, name) ->
+        let profile = LDCreativeWork.create(id = id, name = name)
+        profile.SchemaType.Add("http://www.w3.org/ns/dx/prof/Profile")
+        profile.SetProperty("http://schema.org/version", "0.1")
+        profile
+    )
 
-let profile = LDCreativeWork.create(
-    id = "https://w3id.org/arc/ro-crate/datamap/0.1",
-    name = "Datamap Crate Profile"
-)
-
-profile.SchemaType.Add("http://www.w3.org/ns/dx/prof/Profile")
-profile.SetProperty("http://schema.org/version", "0.1")
-
-dataset.SetProperty(LDDataset.conformsTo, profile)
+dataset.SetProperty(LDDataset.conformsTo, ResizeArray profiles)
 
 let graph = ARC.ROCrate.packDatasetAsCrate(
     dataset, datasetName = "ARC Datamap Crate Example", 

@@ -167,13 +167,25 @@ let dataset = LDDataset.create(
 
 let profileId = "https://w3id.org/arc/ro-crate/wr/0.1"
 
+// Include direct and transitive inheritance: Workflow Run Crate builds on
+// Process Run Crate and Workflow RO-Crate.
+let referencedProfiles = [
+    profileId, "ARC Workflow Run RO-Crate Profile", "0.1"
+    "https://w3id.org/arc/ro-crate/provenance-core/0.1", "Provenance Core Profile", "0.1"
+    "https://w3id.org/ro/wfrun/workflow/0.5", "Workflow Run Crate", "0.5"
+    "https://w3id.org/ro/wfrun/process/0.5", "Process Run Crate", "0.5"
+    "https://w3id.org/workflowhub/workflow-ro-crate/1.0", "Workflow RO-Crate", "1.0"
+]
+
 /// Appends a conformsTo reference, keeping any the node already declares.
 let addConformsTo (target: string) (node: LDNode) =
     let refs = node.GetPropertyValues(LDDataset.conformsTo)
     refs.Add(box (LDRef(target)))
     node.SetProperty(LDDataset.conformsTo, refs)
 
-dataset            |> addConformsTo profileId
+for id, _, _ in referencedProfiles do
+    dataset |> addConformsTo id
+
 arcWorkflow        |> addConformsTo $"{profileId}#arc-workflow"
 workflowProtocol   |> addConformsTo $"{profileId}#workflow-protocol"
 arcRun             |> addConformsTo $"{profileId}#arc-run"
@@ -186,15 +198,7 @@ let graph = ARC.ROCrate.packDatasetAsCrate(
     license = License.GetDefaultLicense()
     )
 
-// Contextual entities of type Profile for this profile and for the
-// external profiles the ARC Run declares conformance to
-
-let referencedProfiles = [
-    profileId, "ARC Workflow Run RO-Crate Profile", "0.1"
-    "https://w3id.org/ro/wfrun/process/0.5", "Process Run Crate", "0.5"
-    "https://w3id.org/ro/wfrun/workflow/0.5", "Workflow Run Crate", "0.5"
-    "https://w3id.org/workflowhub/workflow-ro-crate/1.0", "Workflow RO-Crate", "1.0"
-]
+// Describe every profile referenced by the root dataset and ARC Run.
 
 let graphContext = graph.TryGetContext() |> Option.get
 

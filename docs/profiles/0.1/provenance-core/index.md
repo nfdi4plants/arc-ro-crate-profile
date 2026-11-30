@@ -192,6 +192,9 @@ Protocol --reagent---> prop
       "dateCreated": "2026-06-24T23:04:48.2431278",
       "license": {
         "@id": "LICENSE"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/arc/ro-crate/provenance-core/0.1"
       }
     },
     {
@@ -203,6 +206,15 @@ Protocol --reagent---> prop
       "about": {
         "@id": "./"
       }
+    },
+    {
+      "@id": "https://w3id.org/arc/ro-crate/provenance-core/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Provenance Core Profile",
+      "version": "0.1"
     }
   ]
 }

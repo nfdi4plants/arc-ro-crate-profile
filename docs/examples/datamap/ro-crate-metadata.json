@@ -203,9 +203,14 @@
           "@id": "#Descriptor_processed_data.csv#col=3"
         }
       ],
-      "conformsTo": {
-        "@id": "https://w3id.org/arc/ro-crate/datamap/0.1"
-      },
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/arc/ro-crate/datamap/0.1"
+        },
+        {
+          "@id": "https://w3id.org/arc/ro-crate/semantic-core/0.1"
+        }
+      ],
       "dateCreated": "2026-11-25T14:42:56.4339021",
       "license": {
         "@id": "LICENSE"
@@ -220,6 +225,15 @@
       "about": {
         "@id": "./"
       }
+    },
+    {
+      "@id": "https://w3id.org/arc/ro-crate/semantic-core/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Semantic Core Profile",
+      "version": "0.1"
     }
   ]
 }
