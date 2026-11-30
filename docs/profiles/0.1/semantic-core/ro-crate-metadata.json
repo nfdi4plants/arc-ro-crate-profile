@@ -126,6 +126,7 @@
     },
     {
       "@id": "https://w3id.org/arc/ro-crate/semantic-core/0.1",
+      "identifier": "https://w3id.org/arc/ro-crate/semantic-core/0.1",
       "@type": [
         "Dataset",
         "Profile"

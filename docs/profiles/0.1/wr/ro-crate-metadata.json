@@ -238,6 +238,7 @@
     },
     {
       "@id": "https://w3id.org/arc/ro-crate/wr/0.1",
+      "identifier": "https://w3id.org/arc/ro-crate/wr/0.1",
       "@type": [
         "Dataset",
         "Profile"

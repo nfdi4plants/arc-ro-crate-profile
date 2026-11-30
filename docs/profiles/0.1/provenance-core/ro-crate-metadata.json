@@ -179,6 +179,7 @@
     },
     {
       "@id": "https://w3id.org/arc/ro-crate/provenance-core/0.1",
+      "identifier": "https://w3id.org/arc/ro-crate/provenance-core/0.1",
       "@type": [
         "Dataset",
         "Profile"
