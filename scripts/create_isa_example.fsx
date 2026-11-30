@@ -401,7 +401,7 @@ let study =
     )
 
 study.SetProperty(LDDataset.additionalType, "Study")
-study.SetProperty(LDDataset.about, one plantMaterialProcess)
+study.SetProperty(LDDataset.mentions, one plantMaterialProcess)
 
 let assay =
     LDDataset.create(
@@ -415,7 +415,7 @@ let assay =
 
 assay.SetProperty(LDDataset.additionalType, "Assay")
 assay.SetProperty(
-    LDDataset.about,
+    LDDataset.mentions,
     many [
         extractionProcess
         gasChromatographyProcess

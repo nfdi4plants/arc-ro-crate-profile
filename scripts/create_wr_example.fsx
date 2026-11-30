@@ -140,7 +140,7 @@ let workflowInvocation = LDWorkflowInvocation.create(
 LDLabProcess.setExecutesLabProtocol(workflowInvocation, workflowProtocol)
 
 // The run folder of the ARC, bundling the workflow invocation.
-// The profile links the run to its invocation(s) via equal about and mentions properties.
+// The profile links the run to its invocation(s) through mentions.
 
 let arcRun = LDDataset.createARCRun(
     identifier = "fsResult1",
@@ -152,7 +152,6 @@ let arcRun = LDDataset.createARCRun(
 )
 
 arcRun.RemoveProperty(LDDataset.mainEntity) |> ignore
-LDDataset.setAbouts(arcRun, ResizeArray [workflowInvocation])
 arcRun.SetProperty(LDDataset.mentions, ResizeArray [workflowInvocation])
 
 let dataset = LDDataset.create(

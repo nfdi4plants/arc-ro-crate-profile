@@ -90,7 +90,7 @@ prop[ParameterValue=PropertyValue]
 
 dataset --hasPart--> dataset
 dataset --hasPart----> DataFile
-dataset --about--> Process
+dataset --mentions--> Process
 
 Process --"result"---> DataFile
 Process --"result"--> BioSample
@@ -165,6 +165,8 @@ In particular, the Assay object MUST follow the [Provenance Core Dataset profile
 |comment|COULD|[schema.org/Comment](#comment)|Comment|
 |url|COULD|[URL](https://schema.org/URL)|The filename or path of the metadata file describing the assay. Optional, since in some contexts like an ARC the filename is implicit.|
 |variableMeasured|COULD|[Text](https://schema.org/Text) or [schema.org/PropertyValue](#propertyvalue)|The target variable being measured, e.g protein concentration|
+
+As defined by Provenance Core, Study and Assay datasets SHOULD reference their processes through `mentions`. Alternatively, `about` can be used for backwards compatibility.
 
 ### LabProcess
 

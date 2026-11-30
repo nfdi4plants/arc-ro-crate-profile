@@ -97,7 +97,7 @@
         "@id": "https://orcid.org/0000-0001-9021-3197"
       },
       "hasPart": [],
-      "about": {
+      "mentions": {
         "@id": "#process-plant-material"
       }
     },
@@ -198,7 +198,7 @@
           "@id": "./assays/gc-ms/data/peak-table.csv"
         }
       ],
-      "about": [
+      "mentions": [
         {
           "@id": "#process-extraction"
         },

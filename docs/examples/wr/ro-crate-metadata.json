@@ -224,9 +224,6 @@
         "@id": "runs/fsResult1/summed_intensities.csv"
       },
       "name": "Column Addition Result",
-      "about": {
-        "@id": "#wfrun-fixed-script"
-      },
       "conformsTo": [
         {
           "@id": "https://w3id.org/ro/wfrun/process/0.5"

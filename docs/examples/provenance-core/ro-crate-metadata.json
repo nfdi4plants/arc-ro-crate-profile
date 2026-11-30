@@ -102,7 +102,7 @@
       "hasPart": {
         "@id": "datafile.wiff"
       },
-      "about": [
+      "mentions": [
         {
           "@id": "#Process_Preparation"
         },

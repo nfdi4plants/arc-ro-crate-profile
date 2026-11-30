@@ -62,7 +62,7 @@ DataFile[File]
 prop[PropertyValue]
 
 dataset --hasPart----> DataFile
-dataset --processSequence--> Process
+dataset --mentions--> Process
 
 Process --"result"---> DataFile
 Process --"object"---> DataFile
@@ -181,7 +181,7 @@ Protocol --reagent---> prop
       "hasPart": {
         "@id": "datafile.wiff"
       },
-      "about": [
+      "mentions": [
         {
           "@id": "#Process_Preparation"
         },
@@ -231,8 +231,11 @@ Protocol --reagent---> prop
 |----------|----------|---------------|-------------|
 |@id|MUST|[Text](https://schema.org/Text) or [URL](https://schema.org/URL)|According to ROCrate specification.|
 |@type|MUST|[Text](https://schema.org/Text)|MUST be '[schema.org/Dataset](https://schema.org/Dataset)'|
-|about|SHOULD|[bioschemas.org/LabProcess](#labprocess)|The processes described here and possibly leading up to the files grouped in this dataset.|
+|mentions|SHOULD|[bioschemas.org/LabProcess](#labprocess)|The processes described here and possibly leading up to the files grouped in this dataset.|
+|about|COULD|[bioschemas.org/LabProcess](#labprocess)|Alternatively, `about` can be used for backwards compatibility.|
 |hasPart|COULD|[File](https://schema.org/MediaObject)|Data files resulting from the process sequence.|
+
+`mentions` may also reference contextual entities other than processes. Consumers MUST NOT assume that `mentions` and `about` are both present or contain the same entities.
 
 ### LabProcess
 
