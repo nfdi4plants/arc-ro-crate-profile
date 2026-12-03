@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: >-
+  If you use the ARC RO-Crate Profile Collection, please cite it using
+  the metadata in this file.
+title: ARC RO-Crate Profile Collection
+version: "0.1"
+abstract: >-
+  The Annotated Research Context (ARC) RO-Crate Profile Collection provides
+  profiles for describing research data and its context. It includes
+  Administrative Core, Semantic Core, Provenance Core, ISA RO-Crate,
+  ARC Workflow Run RO-Crate, and Datamap Crate profiles, which can be used
+  independently or in combination.
+authors:
+  - family-names: Weil
+    given-names: Heinrich Lukas
+    orcid: https://orcid.org/0000-0003-1945-6342
+    affiliation: RPTU Kaiserslautern-Landau
+  - family-names: Wetzels
+    given-names: Florian
+    orcid: https://orcid.org/0000-0002-5526-7138
+    affiliation: RPTU Kaiserslautern-Landau
+  - family-names: Schneider
+    given-names: Kevin
+    orcid: https://orcid.org/0000-0002-2198-5262
+    affiliation: RPTU Kaiserslautern-Landau
+  - family-names: Ott
+    given-names: Caroline
+    orcid: https://orcid.org/0000-0003-1512-9504
+    affiliation: RPTU Kaiserslautern-Landau
+  - family-names: Beier
+    given-names: Sebastian
+    orcid: https://orcid.org/0000-0002-2177-8781
+    affiliation: Forschungszentrum Jülich
+  - family-names: Owen
+    given-names: Stuart
+    orcid: https://orcid.org/0000-0003-2130-0865
+    affiliation: The University of Manchester
+  - family-names: Mühlhaus
+    given-names: Timo
+    orcid: https://orcid.org/0000-0003-3925-6778
+    affiliation: RPTU Kaiserslautern-Landau
+  - family-names: Garth
+    given-names: Christoph
+    orcid: https://orcid.org/0000-0003-1669-8549
+    affiliation: RPTU Kaiserslautern-Landau
+repository-code: https://github.com/nfdi4plants/arc-ro-crate-profile
+url: https://nfdi4plants.github.io/arc-ro-crate-profile/
+license: MIT
+keywords:
+  - ARC
+  - Annotated Research Context
+  - RO-Crate
+  - Research data management
+  - FAIR

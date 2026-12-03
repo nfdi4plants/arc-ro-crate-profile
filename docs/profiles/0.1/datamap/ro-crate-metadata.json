@@ -190,6 +190,7 @@
     },
     {
       "@id": "https://w3id.org/arc/ro-crate/datamap/0.1",
+      "identifier": "https://w3id.org/arc/ro-crate/datamap/0.1",
       "@type": [
         "Dataset",
         "Profile"

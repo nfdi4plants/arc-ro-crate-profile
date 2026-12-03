@@ -95,7 +95,7 @@
           "@id": "processed_data.csv#col=2"
         }
       ],
-      "about": [
+      "mentions": [
         {
           "@id": "#Process_DataProcessing_1"
         },

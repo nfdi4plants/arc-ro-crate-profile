@@ -49,9 +49,10 @@ let measurement = LDLabProcess.create(
 let dataset = LDDataset.create(
     id = "./",
     hasParts = ResizeArray [data],
-    abouts = ResizeArray [preparation; measurement],
     datePublished = System.DateTime.Now
 )
+
+dataset.SetProperty(LDDataset.mentions, ResizeArray [preparation; measurement])
 
 // Declare conformance to the profile on the root data entity, as RO-Crate 1.2 recommends,
 // and describe the profile as a contextual entity of type Profile.

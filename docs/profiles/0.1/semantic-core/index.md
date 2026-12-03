@@ -179,7 +179,10 @@ dataset -- mentions --> desc
       "mentions": [
         { "@id": "#semanticDescriptor1" },
         { "@id": "#semanticDescriptor2" }
-      ]
+      ],
+      "conformsTo": {
+        "@id": "https://w3id.org/arc/ro-crate/semantic-core/0.1"
+      }
     },
     {
       "@id": "#sample1",
@@ -268,6 +271,15 @@ dataset -- mentions --> desc
       "about": {
         "@id": "./"
       }
+    },
+    {
+      "@id": "https://w3id.org/arc/ro-crate/semantic-core/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Semantic Core Profile",
+      "version": "0.1"
     }
   ]
 }

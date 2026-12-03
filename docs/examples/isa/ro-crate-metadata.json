@@ -59,9 +59,17 @@
           "@id": "./assays/gc-ms/"
         }
       ],
-      "conformsTo": {
-        "@id": "https://w3id.org/arc/ro-crate/isa/0.1"
-      }
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/arc/ro-crate/isa/0.1"
+        },
+        {
+          "@id": "https://w3id.org/arc/ro-crate/administrative-core/0.1"
+        },
+        {
+          "@id": "https://w3id.org/arc/ro-crate/provenance-core/0.1"
+        }
+      ]
     },
     {
       "@id": "https://orcid.org/0000-0001-9021-3197",
@@ -89,7 +97,7 @@
         "@id": "https://orcid.org/0000-0001-9021-3197"
       },
       "hasPart": [],
-      "about": {
+      "mentions": {
         "@id": "#process-plant-material"
       }
     },
@@ -190,7 +198,7 @@
           "@id": "./assays/gc-ms/data/peak-table.csv"
         }
       ],
-      "about": [
+      "mentions": [
         {
           "@id": "#process-extraction"
         },
@@ -464,6 +472,24 @@
       "name": "Extraction buffer",
       "value": "water:methanol:chloroform 1:2.5:1 (v:v:v)",
       "propertyID": "http://purl.org/nfdi4plants/ontology/dpbo/DPBO_0000050"
+    },
+    {
+      "@id": "https://w3id.org/arc/ro-crate/administrative-core/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Administrative Core Profile",
+      "version": "0.1"
+    },
+    {
+      "@id": "https://w3id.org/arc/ro-crate/provenance-core/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Provenance Core Profile",
+      "version": "0.1"
     }
   ]
 }

@@ -96,7 +96,7 @@ runProcess["<b>Workflow Invocation</b><br>(CreateAction, LabProcess)"]
 workflowProtocol["<b>Workflow Protocol</b><br>(File, Software, ComputationalWorkflow, LabProtocol)"]
 
 run --mentions--> runProcess
-run --about--> runProcess
+run -. optional about .-> runProcess
 
 runProcess --instrument--> workflowProtocol
 runProcess --executesLabProtocol--> workflowProtocol
@@ -179,14 +179,14 @@ In the context of an ARC, an ARC Run can be seen as the top-level object describ
 | <h4>Recommended Properties</h4><br> | | | | |
 | **`name`** | Recommended | ONE | [schema.org/Text](https://schema.org/Text) | A concise phrase used to encapsulate the purpose and goal of the ARC Run. |
 | **`description`** | Recommended | ONE | [schema.org/Text](https://schema.org/Text) | A textual description of the ARC Run, with components such as objective or goals. |
-| **`about`** | Recommended | MANY | [WorkflowInvocation](#workflow-invocation) | The Workflow Invocation(s) described by the ARC Run. MUST follow the [Workflow Invocation profile](#workflow-invocation). MUST be equal to the `mentions` property |
-| **`mentions`** | Recommended | MANY | [WorkflowInvocation](#workflow-invocation) | The Workflow Invocation(s) described by the ARC Run. MUST follow the [Workflow Invocation profile](#workflow-invocation). MUST be equal to the `about` property |
+| **`mentions`** | Recommended | MANY | [WorkflowInvocation](#workflow-invocation) | The Workflow Invocation(s) described by the ARC Run. MUST follow the [Workflow Invocation profile](#workflow-invocation). |
 | **`creator`** | Recommended | MANY | [schema.org/Person](https://schema.org/Person) | The performer(s) of the ARC Run. |
 | **`hasPart`** | Recommended | MANY | [schema.org/MediaObject](https://schema.org/MediaObject)<br>OR [WorkflowProtocol](#workflow-protocol) | All data files that are part of the ARC Run. In an ARC, this should include all contents of the respective `run folder` represented by the ARC Run object. |
 | **`measurementMethod`** | Recommended | ONE | [schema.org/URL](https://schema.org/URL)<br>OR [schema.org/DefinedTerm](https://schema.org/DefinedTerm) | Term to identify the technology used to perform the computation, e.g. statistical testing. The term can be free text or from, for example, a controlled vocabulary or an ontology. |
 | **`measurementTechnique`** | Recommended | ONE | [schema.org/URL](https://schema.org/URL)<br>OR [schema.org/DefinedTerm](https://schema.org/DefinedTerm) | Software Publisher/Creator and/or Software name used for the computation. |
 | **`conformsTo`** | Recommended | ONE | [schema.org/CreativeWork](https://schema.org/CreativeWork) | MUST reference a CreativeWork entity with an @id URI that is consistent with the versioned Permalink of this document, e.g. {"@id": "https://w3id.org/ro/wfrun/process/0.4"} |
 | <h4>Optional Properties</h4><br> | | | | |
+| **`about`** | Optional | MANY | [WorkflowInvocation](#workflow-invocation) | Processes can optionally be referenced here in addition to `mentions` for backwards compatibility. Referenced invocations MUST follow the [Workflow Invocation profile](#workflow-invocation). |
 | **`url`** | Optional | ONE | [schema.org/URL](https://schema.org/URL) | The filename or path of the metadata file describing the run. Optional, since in some contexts like an ARC the filename is implicit. |
 | **`variableMeasured`** | Optional | ONE | [schema.org/Text](https://schema.org/Text)<br>OR [schema.org/PropertyValue](https://schema.org/PropertyValue) | A term to qualify the endpoint, or what is being computed (e.g. gene expression profiling or protein identification). The term can be free text or from, for example, a controlled vocabulary or an ontology. |
 
@@ -362,7 +362,7 @@ The crate below is an additional illustration, describing a Galaxy workflow and 
 ```json
 {
   "@context": [
-    "https://w3id.org/ro/crate/1.1/context",
+    "https://w3id.org/ro/crate/1.2/context",
     {
       "Sample": "https://bioschemas.org/Sample",
       "additionalProperty": "http://schema.org/additionalProperty",
@@ -616,41 +616,64 @@ The crate below is an additional illustration, describing a Galaxy workflow and 
       "name": "FASTA Shuffle",
       "mentions": {
         "@id": "#WorkflowInvocation_Out_Shuffle_0"
-      },
-      "about": {
-        "@id": "#WorkflowInvocation_Out_Shuffle_0"
       }
     },
-    {   
+    {
       "@id": "https://w3id.org/ro/wfrun/process/0.5",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "Process Run Crate",
       "version": "0.5"
     },
-    {   
+    {
       "@id": "https://w3id.org/ro/wfrun/workflow/0.5",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "Workflow Run Crate",
       "version": "0.5"
     },
-    {   
+    {
       "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "Workflow RO-Crate",
       "version": "1.0"
     },
-    {   
+    {
       "@id": "https://w3id.org/arc/ro-crate/wr/0.1",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "ARC Workflow Run RO-Crate Profile",
       "version": "0.1"
     },
     {
       "@id": "./",
       "@type": "Dataset",
-      "conformsTo": {
-        "@id": "https://w3id.org/arc/ro-crate/wr/0.1"
-      },
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/arc/ro-crate/wr/0.1"
+        },
+        {
+          "@id": "https://w3id.org/arc/ro-crate/provenance-core/0.1"
+        },
+        {
+          "@id": "https://w3id.org/ro/wfrun/workflow/0.5"
+        },
+        {
+          "@id": "https://w3id.org/ro/wfrun/process/0.5"
+        },
+        {
+          "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"
+        }
+      ],
       "additionalType": "Investigation",
       "identifier": "ShuffleTest",
       "datePublished": "2025-06-24T11:48:36.3939304",
@@ -671,17 +694,21 @@ The crate below is an additional illustration, describing a Galaxy workflow and 
     {
       "@id": "ro-crate-metadata.json",
       "@type": "CreativeWork",
-      "conformsTo": [
-        {
-          "@id": "https://w3id.org/ro/crate/1.1"
-        },
-        { 
-          "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.0"
-        }
-      ],
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.2"
+      },
       "about": {
         "@id": "./"
       }
+    },
+    {
+      "@id": "https://w3id.org/arc/ro-crate/provenance-core/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Provenance Core Profile",
+      "version": "0.1"
     }
   ]
 }

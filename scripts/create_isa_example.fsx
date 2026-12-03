@@ -401,7 +401,7 @@ let study =
     )
 
 study.SetProperty(LDDataset.additionalType, "Study")
-study.SetProperty(LDDataset.about, one plantMaterialProcess)
+study.SetProperty(LDDataset.mentions, one plantMaterialProcess)
 
 let assay =
     LDDataset.create(
@@ -415,7 +415,7 @@ let assay =
 
 assay.SetProperty(LDDataset.additionalType, "Assay")
 assay.SetProperty(
-    LDDataset.about,
+    LDDataset.mentions,
     many [
         extractionProcess
         gasChromatographyProcess
@@ -444,18 +444,22 @@ investigation.SetProperty(
     "https://creativecommons.org/licenses/by/4.0/"
 )
 
-// Declare conformance to the profile on the root data entity, as RO-Crate 1.2 recommends,
-// and describe the profile as a contextual entity of type Profile.
-let profile =
-    LDCreativeWork.create(
-        id = "https://w3id.org/arc/ro-crate/isa/0.1",
-        name = "ISA RO-Crate Profile"
+// Declare the profile and its inherited profiles on the root data entity.
+// Packing includes each linked profile as a contextual entity.
+let profiles =
+    [
+        "https://w3id.org/arc/ro-crate/isa/0.1", "ISA RO-Crate Profile"
+        "https://w3id.org/arc/ro-crate/administrative-core/0.1", "Administrative Core Profile"
+        "https://w3id.org/arc/ro-crate/provenance-core/0.1", "Provenance Core Profile"
+    ]
+    |> List.map (fun (id, name) ->
+        let profile = LDCreativeWork.create(id = id, name = name)
+        profile.SchemaType.Add("http://www.w3.org/ns/dx/prof/Profile")
+        profile.SetProperty("http://schema.org/version", "0.1")
+        profile
     )
 
-profile.SchemaType.Add("http://www.w3.org/ns/dx/prof/Profile")
-profile.SetProperty("http://schema.org/version", "0.1")
-
-investigation.SetProperty(LDDataset.conformsTo, profile)
+investigation.SetProperty(LDDataset.conformsTo, ResizeArray profiles)
 
 // ARC.ROCrate.packDatasetAsCrate creates the metadata descriptor and base
 // RO-Crate conformance entity and recursively includes linked typed entities.
