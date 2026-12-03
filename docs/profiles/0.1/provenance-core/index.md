@@ -232,7 +232,7 @@ Protocol --reagent---> prop
 |@id|MUST|[Text](https://schema.org/Text) or [URL](https://schema.org/URL)|According to ROCrate specification.|
 |@type|MUST|[Text](https://schema.org/Text)|MUST be '[schema.org/Dataset](https://schema.org/Dataset)'|
 |mentions|SHOULD|[bioschemas.org/LabProcess](#labprocess)|The processes described here and possibly leading up to the files grouped in this dataset.|
-|about|COULD|[bioschemas.org/LabProcess](#labprocess)|Alternatively, `about` can be used for backwards compatibility.|
+|about|COULD|[bioschemas.org/LabProcess](#labprocess)|Processes can optionally be referenced here in addition to `mentions` for backwards compatibility.|
 |hasPart|COULD|[File](https://schema.org/MediaObject)|Data files resulting from the process sequence.|
 
 `mentions` may also reference contextual entities other than processes. Consumers MUST NOT assume that `mentions` and `about` are both present or contain the same entities.

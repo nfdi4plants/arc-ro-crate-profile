@@ -186,7 +186,7 @@ In the context of an ARC, an ARC Run can be seen as the top-level object describ
 | **`measurementTechnique`** | Recommended | ONE | [schema.org/URL](https://schema.org/URL)<br>OR [schema.org/DefinedTerm](https://schema.org/DefinedTerm) | Software Publisher/Creator and/or Software name used for the computation. |
 | **`conformsTo`** | Recommended | ONE | [schema.org/CreativeWork](https://schema.org/CreativeWork) | MUST reference a CreativeWork entity with an @id URI that is consistent with the versioned Permalink of this document, e.g. {"@id": "https://w3id.org/ro/wfrun/process/0.4"} |
 | <h4>Optional Properties</h4><br> | | | | |
-| **`about`** | Optional | MANY | [WorkflowInvocation](#workflow-invocation) | Processes can be be referenced here in addition to `mentions` for backwards compatibility. Referenced invocations MUST follow the [Workflow Invocation profile](#workflow-invocation). |
+| **`about`** | Optional | MANY | [WorkflowInvocation](#workflow-invocation) | Processes can optionally be referenced here in addition to `mentions` for backwards compatibility. Referenced invocations MUST follow the [Workflow Invocation profile](#workflow-invocation). |
 | **`url`** | Optional | ONE | [schema.org/URL](https://schema.org/URL) | The filename or path of the metadata file describing the run. Optional, since in some contexts like an ARC the filename is implicit. |
 | **`variableMeasured`** | Optional | ONE | [schema.org/Text](https://schema.org/Text)<br>OR [schema.org/PropertyValue](https://schema.org/PropertyValue) | A term to qualify the endpoint, or what is being computed (e.g. gene expression profiling or protein identification). The term can be free text or from, for example, a controlled vocabulary or an ontology. |
 
